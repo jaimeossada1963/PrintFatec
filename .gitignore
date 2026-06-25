@@ -1,0 +1,13 @@
+/.env
+/.repo-metadata/
+/vendor/*
+!/vendor/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/.idea/
+/.vscode/
+*.log
+Thumbs.db
+.DS_Store

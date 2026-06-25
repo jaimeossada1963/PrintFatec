@@ -1,0 +1,6 @@
+<div class="page-heading"><div><h1 class="h3">Impressoras</h1><p>Cadastro preparado para integração com CUPS.</p></div><a class="btn btn-primary" href="<?= e(url('/impressoras/novo')) ?>">Nova impressora</a></div>
+<div class="card panel"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Nome</th><th>Localização</th><th>IP</th><th>Status</th><th class="text-end">Ações</th></tr></thead><tbody>
+<?php foreach ($impressoras as $item): ?><tr><td><strong><?= e($item['nome']) ?></strong><small class="d-block text-body-secondary"><?= e($item['modelo'] ?? '') ?></small></td><td><?= e($item['localizacao']) ?></td><td><?= e($item['endereco_ip'] ?? '—') ?></td><td><span class="badge text-bg-<?= $item['status'] === 'ativa' ? 'success' : ($item['status'] === 'manutencao' ? 'warning' : 'secondary') ?>"><?= e(ucfirst($item['status'])) ?></span></td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="<?= e(url("/impressoras/{$item['id']}/editar")) ?>">Editar</a> <form class="d-inline" method="post" action="<?= e(url("/impressoras/{$item['id']}/excluir")) ?>" data-confirm="Excluir esta impressora?"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger">Excluir</button></form></td></tr><?php endforeach; ?>
+</tbody></table></div></div>
+
